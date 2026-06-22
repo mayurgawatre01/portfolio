@@ -42,12 +42,13 @@ const generateHeatmap = () => {
   for (let w = 0; w < weeks; w++) {
     const weekDays = [];
     for (let d = 0; d < 7; d++) {
+      // Deterministic pseudo-random values to prevent SSR/hydration mismatches
+      const pseudoVal = ((w * 3 + d * 7) % 11) / 10;
       let level = 0;
-      const rand = Math.random();
-      if (rand > 0.88) level = 4;
-      else if (rand > 0.72) level = 3;
-      else if (rand > 0.45) level = 2;
-      else if (rand > 0.18) level = 1;
+      if (pseudoVal > 0.88) level = 4;
+      else if (pseudoVal > 0.72) level = 3;
+      else if (pseudoVal > 0.45) level = 2;
+      else if (pseudoVal > 0.18) level = 1;
       weekDays.push(level);
     }
     grid.push(weekDays);
