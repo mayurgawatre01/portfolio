@@ -4,13 +4,12 @@ import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import IntroScroll from "@/components/IntroScroll";
 import Hero from "@/components/Hero";
+import RecruiterHub from "@/components/RecruiterHub";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
 import SkillsInteractive from "@/components/SkillsInteractive";
 import Timeline from "@/components/Timeline";
 import GitHubSection from "@/components/GitHubSection";
-import EngineeringMetrics from "@/components/EngineeringMetrics";
-import CommandCenter from "@/components/CommandCenter";
 import ContactRelay from "@/components/ContactRelay";
 
 export default function Home() {
@@ -59,13 +58,12 @@ export default function Home() {
             
             <main className="w-full flex flex-col items-center">
               <Hero />
+              <RecruiterHub />
               <About />
               <Projects />
-              <EngineeringMetrics />
               <Timeline />
               <SkillsInteractive />
               <GitHubSection />
-              <CommandCenter />
               <ContactRelay />
             </main>
             

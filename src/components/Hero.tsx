@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { ArrowRight, FileText, Cpu } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import Canvas3D from "./Canvas3D";
 
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -170,15 +171,13 @@ export default function Hero() {
             GitHub
           </a>
 
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/resume"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
           >
             <FileText className="h-3.5 w-3.5" />
             Resume
-          </a>
+          </Link>
         </motion.div>
       </div>
 

@@ -111,7 +111,7 @@ export default function CommandCenter() {
 
       case "resume":
         newHistory.push({ text: "Opening resume document...", type: "success" });
-        window.open("/resume.pdf", "_blank");
+        window.open("/resume", "_blank");
         break;
 
       case "clear":
