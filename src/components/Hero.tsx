@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
-import { ArrowRight, FileText, Cpu, Eye } from "lucide-react";
+import { motion, AnimatePresence, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import { ArrowRight, FileText, Cpu } from "lucide-react";
 import Image from "next/image";
 import Canvas3D from "./Canvas3D";
 
@@ -21,10 +21,12 @@ const GithubIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const words = ["Build.", "Deploy.", "Improve."];
+
 export default function Hero() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const [isHovered, setIsHovered] = useState(false);
+  const [wordIdx, setWordIdx] = useState(0);
 
   // Smooth out mouse movement for lag effect
   const glowX = useSpring(mouseX, { stiffness: 60, damping: 25 });
@@ -42,28 +44,32 @@ export default function Hero() {
     };
   }, [mouseX, mouseY]);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setWordIdx((prev) => (prev + 1) % words.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-6 py-8 md:px-12 md:py-12">
-      {/* 3D background particles */}
+    <section className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-6 py-8 md:px-12 md:py-12 bg-[#0b1020]">
+      {/* 3D background particles (performance optimized) */}
       <Canvas3D mode="particles" />
 
       {/* Global Ambient Glow */}
       <motion.div
-        className="pointer-events-none fixed inset-0 z-0 opacity-40 mix-blend-screen"
+        className="pointer-events-none fixed inset-0 z-0 opacity-30 mix-blend-screen"
         style={{
           background: useMotionTemplate`
             radial-gradient(
-              550px circle at ${glowX}px ${glowY}px,
-              rgba(139, 92, 246, 0.08),
-              rgba(59, 130, 246, 0.04) 50%,
+              600px circle at ${glowX}px ${glowY}px,
+              rgba(34, 197, 94, 0.08),
+              rgba(59, 130, 246, 0.03) 50%,
               transparent 80%
             )
           `,
         }}
       />
-
-      {/* Subtle top border and radial overlay */}
-      <div className="absolute inset-0 bg-radial from-transparent via-[#030303]/85 to-[#030303] -z-20" />
 
       {/* Navigation Header */}
       <header className="relative z-10 w-full flex justify-between items-center max-w-7xl mx-auto">
@@ -73,143 +79,117 @@ export default function Hero() {
           transition={{ duration: 0.5 }}
           className="flex items-center gap-2 group cursor-pointer"
         >
-          <div className="h-8 w-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center group-hover:border-violet-500/50 transition-colors">
-            <Cpu className="h-4 w-4 text-zinc-400 group-hover:text-violet-400 transition-colors" />
+          <div className="h-8 w-8 rounded-lg bg-zinc-950 border border-zinc-800/80 flex items-center justify-center group-hover:border-emerald-500/50 transition-colors">
+            <Cpu className="h-4 w-4 text-zinc-400 group-hover:text-emerald-400 transition-colors" />
           </div>
-          <span className="font-mono text-xs tracking-widest text-zinc-500 group-hover:text-zinc-300 transition-colors">
-            MG // LAB
+          <span className="font-mono text-xs tracking-widest text-zinc-400 group-hover:text-zinc-200 transition-colors">
+            MAYUR.IO
           </span>
         </motion.div>
 
-        <motion.div
+        <motion.nav
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="flex items-center gap-6 text-xs font-mono tracking-wider text-zinc-400"
         >
-          <a href="#about" className="hover:text-zinc-100 transition-colors">ABOUT</a>
-          <a href="#projects" className="hover:text-zinc-100 transition-colors">WORK</a>
-          <a href="#skills" className="hover:text-zinc-100 transition-colors">JOURNEY</a>
-          <a href="#contact" className="hover:text-zinc-100 transition-colors">CONTACT</a>
-        </motion.div>
+          <a href="#about" className="hover:text-emerald-400 transition-colors">ABOUT</a>
+          <a href="#projects" className="hover:text-emerald-400 transition-colors">PROJECTS</a>
+          <a href="#skills" className="hover:text-emerald-400 transition-colors">SKILLS</a>
+          <a href="#contact" className="hover:text-emerald-400 transition-colors">CONTACT</a>
+        </motion.nav>
       </header>
 
       {/* Hero Content */}
-      <div className="relative z-10 my-auto max-w-4xl mx-auto w-full text-center flex flex-col items-center justify-center py-12">
+      <div className="relative z-10 my-auto max-w-4xl mx-auto w-full text-center flex flex-col items-center justify-center py-16">
         
-        {/* Cinematic Avatar Portrait with Interactive HUD */}
+        {/* Simple Center Portrait with Emerald Ring */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8 }}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          className="relative h-48 w-48 rounded-full cursor-pointer mb-8 group flex items-center justify-center"
+          transition={{ duration: 0.6 }}
+          className="relative h-40 w-40 rounded-full mb-8 group flex items-center justify-center"
         >
-          {/* Rotating Outer Telemetry Ring */}
-          <motion.div
-            animate={isHovered ? { scale: 1.15, opacity: 0, rotate: 180 } : { scale: 1, opacity: 0.5, rotate: 360 }}
-            transition={isHovered ? { duration: 0.4 } : { duration: 25, repeat: Infinity, ease: "linear" }}
-            className="absolute -inset-4 rounded-full border border-dashed border-violet-500/40 pointer-events-none"
-          />
+          {/* Subtle Emerald Border Glow */}
+          <div className="absolute -inset-1.5 rounded-full border border-emerald-500/20 group-hover:border-emerald-500/40 transition-colors pointer-events-none" />
 
-          {/* Dotted Inner Ring */}
-          <motion.div
-            animate={isHovered ? { scale: 1.25, opacity: 0, rotate: -180 } : { scale: 1, opacity: 0.3, rotate: -360 }}
-            transition={isHovered ? { duration: 0.4 } : { duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute -inset-8 rounded-full border border-dotted border-blue-500/30 pointer-events-none"
-          />
-
-          {/* HUD telemetry metrics */}
-          <motion.div
-            animate={isHovered ? { opacity: 0, x: -10 } : { opacity: 0.4, x: 0 }}
-            className="absolute -left-12 top-1/2 -translate-y-1/2 flex flex-col gap-1 items-start text-[8px] font-mono text-zinc-500 pointer-events-none select-none text-left"
-          >
-            <span>SYS.LOC: Mumbai</span>
-            <span>IP: 192.168.1.1</span>
-            <span>MODEL: ACTIVE</span>
-          </motion.div>
-
-          <motion.div
-            animate={isHovered ? { opacity: 0, x: 10 } : { opacity: 0.4, x: 0 }}
-            className="absolute -right-12 top-1/2 -translate-y-1/2 flex flex-col gap-1 items-end text-[8px] font-mono text-zinc-500 pointer-events-none select-none text-right"
-          >
-            <span>ACC: 98.2%</span>
-            <span>LAT: 200ms</span>
-            <span>PRs: 48</span>
-          </motion.div>
-
-          {/* Hover HUD dissolved feedback */}
-          <motion.div
-            animate={isHovered ? { opacity: 0.8, scale: 1 } : { opacity: 0, scale: 0.8 }}
-            className="absolute inset-0 z-20 flex items-center justify-center bg-black/45 rounded-full backdrop-blur-[2px] transition-all pointer-events-none"
-          >
-            <Eye className="h-6 w-6 text-violet-400 animate-pulse" />
-          </motion.div>
-
-          {/* Core profile image */}
-          <div className="relative h-full w-full rounded-full overflow-hidden border border-zinc-900 group-hover:border-violet-500/40 transition-colors shadow-2xl">
+          {/* Portrait Image */}
+          <div className="relative h-full w-full rounded-full overflow-hidden border border-zinc-900 shadow-2xl">
             <Image
               src="/avatar.png"
               alt="Mayur Gawatre"
               fill
               priority
-              sizes="192px"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              sizes="160px"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
         </motion.div>
 
-        {/* Name */}
+        {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-4xl md:text-7xl font-bold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-500 bg-clip-text text-transparent pb-2"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="text-5xl md:text-8xl font-extrabold tracking-tight bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent pb-3"
         >
           Mayur Gawatre
         </motion.h1>
 
-        {/* Subtitle */}
+        {/* Subheadline */}
         <motion.h2
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="mt-4 text-xs md:text-sm font-mono tracking-widest text-zinc-400 uppercase"
         >
-          AI/ML Engineer <span className="text-zinc-700">•</span> Full Stack Builder <span className="text-zinc-700">•</span> Open Source Learner
+          AI/ML Engineer <span className="text-zinc-700">•</span> Full Stack Developer
         </motion.h2>
 
-        {/* Value statement */}
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-6 max-w-md text-zinc-400 text-xs md:text-sm leading-relaxed"
-        >
-          Engineering robust intelligence systems and full-stack software. I build production-ready pipelines, focus on scalable integration, and solve real-world engineering bottlenecks.
-        </motion.p>
-
-        {/* CTA Actions */}
+        {/* Animated word cycler */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="mt-6 flex items-center gap-2 justify-center h-10 font-mono text-sm md:text-base text-zinc-400"
+        >
+          <span>I design architectures to</span>
+          <div className="relative inline-block w-24 h-full text-emerald-500 text-left align-top">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={wordIdx}
+                initial={{ y: 15, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -15, opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="absolute font-bold"
+              >
+                {words[wordIdx]}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+        </motion.div>
+
+        {/* Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-8 flex flex-wrap gap-4 justify-center"
         >
           <a
             href="#projects"
-            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-semibold text-xs transition-all hover:bg-zinc-250 cursor-pointer"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-xs transition-all hover:bg-zinc-200 cursor-pointer"
           >
-            View Work
-            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+            View Projects
+            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
           </a>
 
           <a
             href="https://github.com/mayurgawatre01"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-900 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-800 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
           >
             <GithubIcon className="h-3.5 w-3.5" />
             GitHub
@@ -217,7 +197,7 @@ export default function Hero() {
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-900 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-800 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
           >
             <FileText className="h-3.5 w-3.5" />
             Resume
@@ -227,9 +207,9 @@ export default function Hero() {
 
       {/* Hero Footer */}
       <footer className="relative z-10 w-full max-w-7xl mx-auto flex justify-between items-center text-zinc-600 font-mono text-[9px] tracking-wider mt-auto pt-8 border-t border-zinc-900/40">
-        <div>DESIGNED WITH PRECISION // 2026</div>
+        <div>BUILT FOR SCALE // 2026</div>
         <div className="flex gap-4">
-          <span>SCROLL TO ENTER LAB</span>
+          <span>SCROLL TO EXPLORE</span>
           <span className="animate-bounce">↓</span>
         </div>
       </footer>

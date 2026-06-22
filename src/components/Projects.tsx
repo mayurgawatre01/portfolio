@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
-import { ExternalLink, Layers, CheckCircle2, ChevronRight } from "lucide-react";
+import { ExternalLink, Layers, CheckCircle2, ChevronRight, BookOpen, Lightbulb } from "lucide-react";
 import Image from "next/image";
 
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -21,6 +21,7 @@ const GithubIcon = ({ className }: { className?: string }) => (
 );
 
 interface Project {
+  id: string;
   title: string;
   subtitle: string;
   description: string;
@@ -29,6 +30,8 @@ interface Project {
   github: string;
   demo: string;
   image: string;
+  features: string[];
+  lessons: string;
   architecture: {
     steps: { name: string; desc: string }[];
   };
@@ -36,38 +39,52 @@ interface Project {
 
 const projectsData: Project[] = [
   {
-    title: "CropSense",
-    subtitle: "AI Crop Disease Diagnostic Suite",
-    description: "A production-grade computer vision application designed to diagnose plant crop diseases instantly. Features custom-trained ResNet-50 classifiers and real-time disease distribution mapping.",
-    metrics: "98.2% Classification Accuracy",
+    id: "farmos",
+    title: "FarmOS",
+    subtitle: "AI Plant Crop Diagnostic Suite",
+    description: "A production-grade computer vision suite designed to identify crop plant diseases instantly. Features custom-trained ResNet-50 classifiers and real-time distribution mapping.",
+    metrics: "98.2% Diagnostic Accuracy",
     tech: ["PyTorch", "FastAPI", "Next.js", "Docker", "AWS S3"],
-    github: "https://github.com/mayurgawatre01/cropsense",
+    github: "https://github.com/mayurgawatre01/Agrisense-ai",
     demo: "#",
-    image: "/cropsense.png",
+    image: "/farmos.png",
+    features: [
+      "Convolutional Neural Networks (CNNs) for leaf pattern classification.",
+      "Treatment formulation engine referencing localized databases.",
+      "Real-time geographic disease density tracking maps."
+    ],
+    lessons: "Model optimization using half-precision quantization (FP16) was critical to run serverless inference endpoints under 100ms with a 40% memory saving.",
     architecture: {
       steps: [
-        { name: "Client UI", desc: "Next.js frontend capturing leaf imagery via webcams or uploads." },
-        { name: "FastAPI Gateway", desc: "Processes inputs, handles auth, and rate limits requests." },
-        { name: "ResNet-50 Model", desc: "PyTorch model analyzing plant structure & diagnosing blight/spot diseases." },
-        { name: "AWS Storage & Logs", desc: "Stores diagnostic histories in S3 and uploads coordinates to maps." }
+        { name: "Camera Feed", desc: "Next.js dashboard captures and segments plant leaves." },
+        { name: "FastAPI Gateway", desc: "Verifies headers, logs usage metrics, and sanitizes payload frames." },
+        { name: "PyTorch Inference", desc: "Runs input pixels through ResNet-50 model layer arrays." },
+        { name: "Storage & Relays", desc: "Caches image files in S3 and broadcasts treatment logs." }
       ]
     }
   },
   {
-    title: "Aarogya AI",
-    subtitle: "Personalized Health RAG & Chat System",
-    description: "An AI-powered healthcare companion utilizing Retrieval-Augmented Generation (RAG) to provide clinically referenced recommendations. Leverages local vector stores and open LLMs.",
-    metrics: "Sub-200ms LLM Token Latency",
+    id: "arogya",
+    title: "ArogyaAI",
+    subtitle: "Clinical RAG & Health Advisor",
+    description: "An AI-powered medical chat advisor utilizing Retrieval-Augmented Generation (RAG) to provide clinically cited recommendations. Leverages local vector stores and open LLMs.",
+    metrics: "Sub-200ms Token Latency",
     tech: ["LangChain", "ChromaDB", "Flask", "Llama 3", "Next.js"],
-    github: "https://github.com/mayurgawatre01/aarogya-ai",
+    github: "https://github.com/mayurgawatre01/Aarogya",
     demo: "#",
-    image: "/aarogya.png",
+    image: "/arogya.png",
+    features: [
+      "Vector store embedding matches for semantic medical queries.",
+      "LangChain streaming pipeline delivering immediate token answers.",
+      "Strict citation engine highlighting reference medical literature."
+    ],
+    lessons: "Implementing custom vector distance thresholds (Chroma cosine similarity) was essential to prune non-relevant chunks and reduce hallucination rates to <2%.",
     architecture: {
       steps: [
-        { name: "Chat Interface", desc: "Sleek conversation dashboard streaming tokenized answers." },
-        { name: "RAG Orchestrator", desc: "LangChain queries Chroma Vector DB to retrieve medical text papers." },
-        { name: "LLM (Llama 3)", desc: "Generates clinical responses backed by retrieved sources." },
-        { name: "Source Citation Engine", desc: "Highlights exact medical journals used to back the answers." }
+        { name: "Chat Interface", desc: "Streams tokenized text queries to backend relays." },
+        { name: "RAG Pipeline", desc: "Queries ChromaDB to locate semantic medical journal matches." },
+        { name: "LLM Orchestrator", desc: "Feeds context papers and guidelines to Llama 3." },
+        { name: "Citation Engine", desc: "Decodes source meta blocks to render clickable references." }
       ]
     }
   }
@@ -90,9 +107,9 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
     const mouseX = e.clientX - rect.left - width / 2;
     const mouseY = e.clientY - rect.top - height / 2;
     
-    // Tilt limit to +/- 8 degrees
-    const rX = -(mouseY / height) * 10;
-    const rY = (mouseX / width) * 10;
+    // Tilt limit to +/- 6 degrees
+    const rX = -(mouseY / height) * 8;
+    const rY = (mouseX / width) * 8;
     
     setRotateX(rX);
     setRotateY(rY);
@@ -130,11 +147,11 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
         <div
           className="pointer-events-none absolute -inset-px rounded-3xl transition duration-300 z-30"
           style={{
-            background: `radial-gradient(350px circle at ${coords.x}px ${coords.y}px, rgba(139, 92, 246, 0.08), rgba(59, 130, 246, 0.03) 50%, transparent 80%)`,
+            background: `radial-gradient(350px circle at ${coords.x}px ${coords.y}px, rgba(34, 197, 94, 0.08), rgba(59, 130, 246, 0.02) 50%, transparent 80%)`,
           }}
         />
       )}
-      <div style={{ transform: "translateZ(25px)", transformStyle: "preserve-3d" }}>
+      <div style={{ transform: "translateZ(20px)", transformStyle: "preserve-3d" }}>
         {children}
       </div>
     </motion.div>
@@ -144,12 +161,16 @@ function TiltCard({ children, className = "" }: { children: React.ReactNode; cla
 export default function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [activeArch, setActiveArch] = useState<number | null>(null);
+  const [activeDetails, setActiveDetails] = useState<string | null>(null);
   const [previewImage, setPreviewImage] = useState<string | null>(null);
+
+  const toggleDetails = (projectId: string) => {
+    setActiveDetails(activeDetails === projectId ? null : projectId);
+  };
 
   return (
     <section id="projects" className="relative py-24 md:py-32 px-6 max-w-7xl mx-auto w-full z-10 border-t border-zinc-900/50">
-      <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-violet-600/5 blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-emerald-600/5 blur-3xl pointer-events-none -z-10" />
 
       {/* Header */}
       <div className="flex items-center gap-2 mb-4 justify-center">
@@ -161,25 +182,25 @@ export default function Projects() {
       </div>
 
       <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white text-center">
-        Cinematic Project Wall
+        Deployed Products
       </h2>
       <p className="mt-4 text-center text-zinc-400 max-w-md mx-auto text-sm">
-        Hover cards to engage 3D parallax telemetry. Built for high-volume classification and sub-second scaling.
+        Production-ready architectures built for high-performance AI deployment and scalable UI integrations.
       </p>
 
       {/* Projects Grid */}
       <div ref={ref} className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12" style={{ perspective: 1000 }}>
         {projectsData.map((project, index) => (
           <motion.div
-            key={index}
-            initial={{ opacity: 0, y: 30 }}
+            key={project.id}
+            initial={{ opacity: 0, y: 25 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: index * 0.2 }}
+            transition={{ duration: 0.5, delay: index * 0.15 }}
           >
             <TiltCard>
               {/* Top row */}
-              <div className="flex justify-between items-start flex-wrap gap-4" style={{ transform: "translateZ(10px)" }}>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-mono">
+              <div className="flex justify-between items-start flex-wrap gap-4" style={{ transform: "translateZ(8px)" }}>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 text-xs font-mono">
                   <CheckCircle2 className="h-3 w-3" />
                   {project.metrics}
                 </span>
@@ -210,9 +231,9 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Title & Description */}
-              <div className="mt-6" style={{ transform: "translateZ(15px)" }}>
-                <h3 className="text-2xl font-bold tracking-tight text-white group-hover:text-violet-400 transition-colors">
+              {/* Title */}
+              <div className="mt-6" style={{ transform: "translateZ(12px)" }}>
+                <h3 className="text-2xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">
                   {project.title}
                 </h3>
                 <p className="font-mono text-xs text-zinc-500 mt-1">
@@ -223,27 +244,27 @@ export default function Projects() {
                 </p>
               </div>
 
-              {/* Interactive Image Hover Card Preview */}
+              {/* Screenshot click-to-preview */}
               <div 
-                className="mt-6 relative h-48 md:h-56 rounded-2xl overflow-hidden border border-zinc-900 bg-zinc-950 cursor-zoom-in"
+                className="mt-6 relative h-48 rounded-2xl overflow-hidden border border-zinc-900 bg-zinc-950 cursor-zoom-in"
                 onClick={() => setPreviewImage(project.image)}
-                style={{ transform: "translateZ(20px)" }}
+                style={{ transform: "translateZ(15px)" }}
               >
                 <Image
                   src={project.image}
                   alt={project.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-top opacity-60 group-hover:scale-[1.02] group-hover:opacity-100 transition-all duration-500"
+                  className="object-cover object-top opacity-60 group-hover:scale-[1.01] group-hover:opacity-100 transition-all duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-zinc-800 text-[10px] font-mono text-zinc-300">
-                  <span>CLICK FOR FULLSCREEN HUD</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b1020] via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-zinc-850 text-[10px] font-mono text-zinc-300">
+                  <span>CLICK TO PREVIEW</span>
                 </div>
               </div>
 
-              {/* Tech Stack */}
-              <div className="mt-6 flex flex-wrap gap-2" style={{ transform: "translateZ(12px)" }}>
+              {/* Tech tags */}
+              <div className="mt-6 flex flex-wrap gap-2" style={{ transform: "translateZ(10px)" }}>
                 {project.tech.map((tag, tIndex) => (
                   <span
                     key={tIndex}
@@ -254,44 +275,77 @@ export default function Projects() {
                 ))}
               </div>
 
-              {/* Architecture Expandable Toggle */}
+              {/* Accordion Toggle (Expand detailed features, lessons, architecture) */}
               <div className="mt-8 border-t border-zinc-900/60 pt-4" style={{ transform: "translateZ(8px)" }}>
                 <button
-                  onClick={() => setActiveArch(activeArch === index ? null : index)}
+                  onClick={() => toggleDetails(project.id)}
                   className="flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-zinc-300 transition-colors focus:outline-none cursor-pointer"
                 >
                   <Layers className="h-3.5 w-3.5" />
-                  <span>{activeArch === index ? "HIDE ARCHITECTURE" : "VIEW PIPELINE ARCHITECTURE"}</span>
-                  <ChevronRight className={`h-3 w-3 transform transition-transform ${activeArch === index ? "rotate-90" : ""}`} />
+                  <span>{activeDetails === project.id ? "COLLAPSE AUDIT LOG" : "EXPAND PROJECT AUDIT LOG"}</span>
+                  <ChevronRight className={`h-3 w-3 transform transition-transform ${activeDetails === project.id ? "rotate-90" : ""}`} />
                 </button>
 
                 <AnimatePresence>
-                  {activeArch === index && (
+                  {activeDetails === project.id && (
                     <motion.div
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: "auto" }}
                       exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden mt-4 bg-zinc-950/60 rounded-2xl border border-zinc-900 p-4"
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden mt-4 space-y-5 bg-zinc-950/40 rounded-2xl border border-zinc-900 p-4"
                     >
-                      <div className="flex flex-col gap-4">
-                        {project.architecture.steps.map((step, sIndex) => (
-                          <div key={sIndex} className="flex gap-4 relative">
-                            {/* Dot and Line */}
-                            <div className="flex flex-col items-center">
-                              <div className="h-5 w-5 rounded-full border border-violet-500/40 bg-violet-950/20 text-violet-400 flex items-center justify-center font-mono text-[10px] z-10">
-                                {sIndex + 1}
+                      {/* Features */}
+                      <div>
+                        <h4 className="flex items-center gap-1.5 text-xs font-bold text-zinc-300 font-mono tracking-wider mb-2">
+                          <BookOpen className="h-3.5 w-3.5 text-emerald-400" />
+                          KEY FEATURES
+                        </h4>
+                        <ul className="list-none space-y-1.5 pl-1 text-[11px] text-zinc-400">
+                          {project.features.map((feat, fIndex) => (
+                            <li key={fIndex} className="flex gap-2 items-start">
+                              <span className="text-emerald-500 font-mono">•</span>
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Architecture */}
+                      <div>
+                        <h4 className="flex items-center gap-1.5 text-xs font-bold text-zinc-300 font-mono tracking-wider mb-3">
+                          <Layers className="h-3.5 w-3.5 text-emerald-400" />
+                          PIPELINE ARCHITECTURE
+                        </h4>
+                        <div className="flex flex-col gap-3.5 pl-1">
+                          {project.architecture.steps.map((step, sIndex) => (
+                            <div key={sIndex} className="flex gap-4 relative">
+                              <div className="flex flex-col items-center">
+                                <div className="h-4.5 w-4.5 rounded-full border border-emerald-500/40 bg-emerald-950/20 text-emerald-400 flex items-center justify-center font-mono text-[9px] z-10">
+                                  {sIndex + 1}
+                                </div>
+                                {sIndex < project.architecture.steps.length - 1 && (
+                                  <div className="w-[1px] h-full bg-zinc-900 absolute top-4.5 left-2.25 -translate-x-1/2" />
+                                )}
                               </div>
-                              {sIndex < project.architecture.steps.length - 1 && (
-                                <div className="w-[1px] h-full bg-zinc-800 absolute top-5 left-2.5 -translate-x-1/2" />
-                              )}
+                              <div>
+                                <h5 className="text-[11px] font-bold text-zinc-300 font-mono">{step.name}</h5>
+                                <p className="text-[10px] text-zinc-500 mt-0.5">{step.desc}</p>
+                              </div>
                             </div>
-                            <div className="pb-2">
-                              <h4 className="text-xs font-bold text-zinc-200 font-mono tracking-wide">{step.name}</h4>
-                              <p className="text-[11px] text-zinc-500 mt-0.5 leading-relaxed">{step.desc}</p>
-                            </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Lessons Learned */}
+                      <div className="pt-2 border-t border-zinc-900/60">
+                        <h4 className="flex items-center gap-1.5 text-xs font-bold text-zinc-300 font-mono tracking-wider mb-2">
+                          <Lightbulb className="h-3.5 w-3.5 text-emerald-400" />
+                          LESSONS LEARNED
+                        </h4>
+                        <p className="text-[11px] text-zinc-400 leading-relaxed pl-1">
+                          {project.lessons}
+                        </p>
                       </div>
                     </motion.div>
                   )}
@@ -313,9 +367,9 @@ export default function Projects() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-12 cursor-zoom-out"
           >
             <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
+              exit={{ scale: 0.96, opacity: 0 }}
               className="relative max-w-5xl w-full h-[60vh] md:h-[80vh] rounded-3xl overflow-hidden border border-zinc-800"
               onClick={(e) => e.stopPropagation()}
             >
