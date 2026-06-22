@@ -1,0 +1,340 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import { ExternalLink, Layers, CheckCircle2, ChevronRight } from "lucide-react";
+import Image from "next/image";
+
+const GithubIcon = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
+  </svg>
+);
+
+interface Project {
+  title: string;
+  subtitle: string;
+  description: string;
+  metrics: string;
+  tech: string[];
+  github: string;
+  demo: string;
+  image: string;
+  architecture: {
+    steps: { name: string; desc: string }[];
+  };
+}
+
+const projectsData: Project[] = [
+  {
+    title: "CropSense",
+    subtitle: "AI Crop Disease Diagnostic Suite",
+    description: "A production-grade computer vision application designed to diagnose plant crop diseases instantly. Features custom-trained ResNet-50 classifiers and real-time disease distribution mapping.",
+    metrics: "98.2% Classification Accuracy",
+    tech: ["PyTorch", "FastAPI", "Next.js", "Docker", "AWS S3"],
+    github: "https://github.com/mayurgawatre01/cropsense",
+    demo: "#",
+    image: "/cropsense.png",
+    architecture: {
+      steps: [
+        { name: "Client UI", desc: "Next.js frontend capturing leaf imagery via webcams or uploads." },
+        { name: "FastAPI Gateway", desc: "Processes inputs, handles auth, and rate limits requests." },
+        { name: "ResNet-50 Model", desc: "PyTorch model analyzing plant structure & diagnosing blight/spot diseases." },
+        { name: "AWS Storage & Logs", desc: "Stores diagnostic histories in S3 and uploads coordinates to maps." }
+      ]
+    }
+  },
+  {
+    title: "Aarogya AI",
+    subtitle: "Personalized Health RAG & Chat System",
+    description: "An AI-powered healthcare companion utilizing Retrieval-Augmented Generation (RAG) to provide clinically referenced recommendations. Leverages local vector stores and open LLMs.",
+    metrics: "Sub-200ms LLM Token Latency",
+    tech: ["LangChain", "ChromaDB", "Flask", "Llama 3", "Next.js"],
+    github: "https://github.com/mayurgawatre01/aarogya-ai",
+    demo: "#",
+    image: "/aarogya.png",
+    architecture: {
+      steps: [
+        { name: "Chat Interface", desc: "Sleek conversation dashboard streaming tokenized answers." },
+        { name: "RAG Orchestrator", desc: "LangChain queries Chroma Vector DB to retrieve medical text papers." },
+        { name: "LLM (Llama 3)", desc: "Generates clinical responses backed by retrieved sources." },
+        { name: "Source Citation Engine", desc: "Highlights exact medical journals used to back the answers." }
+      ]
+    }
+  }
+];
+
+function TiltCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [rotateX, setRotateX] = useState(0);
+  const [rotateY, setRotateY] = useState(0);
+  const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    
+    // Relative mouse position from card center
+    const mouseX = e.clientX - rect.left - width / 2;
+    const mouseY = e.clientY - rect.top - height / 2;
+    
+    // Tilt limit to +/- 8 degrees
+    const rX = -(mouseY / height) * 10;
+    const rY = (mouseX / width) * 10;
+    
+    setRotateX(rX);
+    setRotateY(rY);
+    
+    // Relative position from top-left for spotlight glow
+    setCoords({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    setRotateX(0);
+    setRotateY(0);
+  };
+
+  return (
+    <motion.div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      animate={{ rotateX, rotateY }}
+      transition={{ type: "spring", stiffness: 350, damping: 30 }}
+      style={{ transformStyle: "preserve-3d" }}
+      className={`relative overflow-hidden rounded-3xl border border-zinc-900 bg-zinc-950/20 p-6 md:p-8 hover:border-zinc-800 transition-all duration-300 group cursor-default ${className}`}
+    >
+      {/* Light spotlight highlight effect */}
+      {isHovered && (
+        <div
+          className="pointer-events-none absolute -inset-px rounded-3xl transition duration-300 z-30"
+          style={{
+            background: `radial-gradient(350px circle at ${coords.x}px ${coords.y}px, rgba(139, 92, 246, 0.08), rgba(59, 130, 246, 0.03) 50%, transparent 80%)`,
+          }}
+        />
+      )}
+      <div style={{ transform: "translateZ(25px)", transformStyle: "preserve-3d" }}>
+        {children}
+      </div>
+    </motion.div>
+  );
+}
+
+export default function Projects() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [activeArch, setActiveArch] = useState<number | null>(null);
+  const [previewImage, setPreviewImage] = useState<string | null>(null);
+
+  return (
+    <section id="projects" className="relative py-24 md:py-32 px-6 max-w-7xl mx-auto w-full z-10 border-t border-zinc-900/50">
+      <div className="absolute top-10 left-10 w-96 h-96 rounded-full bg-violet-600/5 blur-3xl pointer-events-none -z-10" />
+
+      {/* Header */}
+      <div className="flex items-center gap-2 mb-4 justify-center">
+        <span className="h-[1px] w-8 bg-zinc-800" />
+        <span className="text-xs font-mono tracking-widest text-zinc-500 uppercase">
+          PROJECTS
+        </span>
+        <span className="h-[1px] w-8 bg-zinc-800" />
+      </div>
+
+      <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white text-center">
+        Cinematic Project Wall
+      </h2>
+      <p className="mt-4 text-center text-zinc-400 max-w-md mx-auto text-sm">
+        Hover cards to engage 3D parallax telemetry. Built for high-volume classification and sub-second scaling.
+      </p>
+
+      {/* Projects Grid */}
+      <div ref={ref} className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12" style={{ perspective: 1000 }}>
+        {projectsData.map((project, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: index * 0.2 }}
+          >
+            <TiltCard>
+              {/* Top row */}
+              <div className="flex justify-between items-start flex-wrap gap-4" style={{ transform: "translateZ(10px)" }}>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-violet-500/20 bg-violet-500/5 text-violet-400 text-xs font-mono">
+                  <CheckCircle2 className="h-3 w-3" />
+                  {project.metrics}
+                </span>
+
+                <div className="flex gap-3">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2 rounded-lg border border-zinc-900 bg-zinc-950 hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400"
+                    title="GitHub Code"
+                  >
+                    <GithubIcon className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={project.demo}
+                    className="p-2 rounded-lg border border-zinc-900 bg-zinc-950 hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400"
+                    onClick={(e) => {
+                      if (project.demo === "#") {
+                        e.preventDefault();
+                        setPreviewImage(project.image);
+                      }
+                    }}
+                    title="Live Demo Preview"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Title & Description */}
+              <div className="mt-6" style={{ transform: "translateZ(15px)" }}>
+                <h3 className="text-2xl font-bold tracking-tight text-white group-hover:text-violet-400 transition-colors">
+                  {project.title}
+                </h3>
+                <p className="font-mono text-xs text-zinc-500 mt-1">
+                  {project.subtitle}
+                </p>
+                <p className="mt-4 text-zinc-400 text-sm leading-relaxed">
+                  {project.description}
+                </p>
+              </div>
+
+              {/* Interactive Image Hover Card Preview */}
+              <div 
+                className="mt-6 relative h-48 md:h-56 rounded-2xl overflow-hidden border border-zinc-900 bg-zinc-950 cursor-zoom-in"
+                onClick={() => setPreviewImage(project.image)}
+                style={{ transform: "translateZ(20px)" }}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover object-top opacity-60 group-hover:scale-[1.02] group-hover:opacity-100 transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030303] via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/60 backdrop-blur-md border border-zinc-800 text-[10px] font-mono text-zinc-300">
+                  <span>CLICK FOR FULLSCREEN HUD</span>
+                </div>
+              </div>
+
+              {/* Tech Stack */}
+              <div className="mt-6 flex flex-wrap gap-2" style={{ transform: "translateZ(12px)" }}>
+                {project.tech.map((tag, tIndex) => (
+                  <span
+                    key={tIndex}
+                    className="px-2.5 py-1 rounded-md bg-zinc-900/50 border border-zinc-800/40 text-[11px] font-mono text-zinc-400"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Architecture Expandable Toggle */}
+              <div className="mt-8 border-t border-zinc-900/60 pt-4" style={{ transform: "translateZ(8px)" }}>
+                <button
+                  onClick={() => setActiveArch(activeArch === index ? null : index)}
+                  className="flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-zinc-300 transition-colors focus:outline-none cursor-pointer"
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  <span>{activeArch === index ? "HIDE ARCHITECTURE" : "VIEW PIPELINE ARCHITECTURE"}</span>
+                  <ChevronRight className={`h-3 w-3 transform transition-transform ${activeArch === index ? "rotate-90" : ""}`} />
+                </button>
+
+                <AnimatePresence>
+                  {activeArch === index && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="overflow-hidden mt-4 bg-zinc-950/60 rounded-2xl border border-zinc-900 p-4"
+                    >
+                      <div className="flex flex-col gap-4">
+                        {project.architecture.steps.map((step, sIndex) => (
+                          <div key={sIndex} className="flex gap-4 relative">
+                            {/* Dot and Line */}
+                            <div className="flex flex-col items-center">
+                              <div className="h-5 w-5 rounded-full border border-violet-500/40 bg-violet-950/20 text-violet-400 flex items-center justify-center font-mono text-[10px] z-10">
+                                {sIndex + 1}
+                              </div>
+                              {sIndex < project.architecture.steps.length - 1 && (
+                                <div className="w-[1px] h-full bg-zinc-800 absolute top-5 left-2.5 -translate-x-1/2" />
+                              )}
+                            </div>
+                            <div className="pb-2">
+                              <h4 className="text-xs font-bold text-zinc-200 font-mono tracking-wide">{step.name}</h4>
+                              <p className="text-[11px] text-zinc-500 mt-0.5 leading-relaxed">{step.desc}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </TiltCard>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Image Preview Overlay Modal */}
+      <AnimatePresence>
+        {previewImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewImage(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 md:p-12 cursor-zoom-out"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="relative max-w-5xl w-full h-[60vh] md:h-[80vh] rounded-3xl overflow-hidden border border-zinc-800"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image
+                src={previewImage}
+                alt="Project Preview"
+                fill
+                className="object-contain"
+              />
+              <button 
+                onClick={() => setPreviewImage(null)}
+                className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs font-mono text-zinc-300 cursor-pointer"
+              >
+                CLOSE [ESC]
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
