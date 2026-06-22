@@ -39,52 +39,54 @@ interface Project {
 
 const projectsData: Project[] = [
   {
-    id: "farmos",
-    title: "FarmOS",
-    subtitle: "AI Plant Crop Diagnostic Suite",
-    description: "A production-grade computer vision suite designed to identify crop plant diseases instantly. Features custom-trained ResNet-50 classifiers and real-time distribution mapping.",
-    metrics: "98.2% Diagnostic Accuracy",
-    tech: ["PyTorch", "FastAPI", "Next.js", "Docker", "AWS S3"],
-    github: "https://github.com/mayurgawatre01/Agrisense-ai",
+    id: "vitacure",
+    title: "VitaCure",
+    subtitle: "AI-Powered Healthcare Platform",
+    description: "A full-stack healthcare application with patient and doctor workflows, featuring AI symptom analysis, structured health recommendations, appointment management, and automated patient dashboard PDF generation.",
+    metrics: "AI-Powered Healthcare Platform",
+    tech: ["Python", "Flask", "SQLite", "OpenRouter", "REST API"],
+    github: "https://github.com/mayurgawatre01/AarogyaAI",
     demo: "#",
-    image: "/farmos.png",
+    image: "/arogya.png",
     features: [
-      "Convolutional Neural Networks (CNNs) for leaf pattern classification.",
-      "Treatment formulation engine referencing localized databases.",
-      "Real-time geographic disease density tracking maps."
+      "Built a full-stack healthcare application with patient and doctor workflows.",
+      "Integrated AI symptom analysis and structured health recommendations.",
+      "Implemented PDF report generation and dashboard-based patient management.",
+      "Developed appointment management and consultation support features."
     ],
-    lessons: "Model optimization using half-precision quantization (FP16) was critical to run serverless inference endpoints under 100ms with a 40% memory saving.",
+    lessons: "Successfully integrated OpenRouter APIs with custom retry and fallback logic to protect critical clinician diagnostic aids from upstream latency spikes and API rate limits.",
     architecture: {
       steps: [
-        { name: "Camera Feed", desc: "Next.js dashboard captures and segments plant leaves." },
-        { name: "FastAPI Gateway", desc: "Verifies headers, logs usage metrics, and sanitizes payload frames." },
-        { name: "PyTorch Inference", desc: "Runs input pixels through ResNet-50 model layer arrays." },
-        { name: "Storage & Relays", desc: "Caches image files in S3 and broadcasts treatment logs." }
+        { name: "Patient Portal", desc: "Allows symptoms input, scheduling, and view dashboard reports." },
+        { name: "Flask Gateway", desc: "Validates routing, manages authentication, and invokes AI services." },
+        { name: "OpenRouter & AI", desc: "Invokes open LLM endpoints to perform symptom and diagnostic evaluation." },
+        { name: "Storage & PDFs", desc: "Encrypts diagnostic records in SQLite and renders consultation PDF reports." }
       ]
     }
   },
   {
-    id: "arogya",
-    title: "ArogyaAI",
-    subtitle: "Clinical RAG & Health Advisor",
-    description: "An AI-powered medical chat advisor utilizing Retrieval-Augmented Generation (RAG) to provide clinically cited recommendations. Leverages local vector stores and open LLMs.",
-    metrics: "Sub-200ms Token Latency",
-    tech: ["LangChain", "ChromaDB", "Flask", "Llama 3", "Next.js"],
-    github: "https://github.com/mayurgawatre01/Aarogya",
+    id: "cropsense",
+    title: "CropSense",
+    subtitle: "Smart Agriculture Analytics Platform",
+    description: "A smart agriculture platform designed for crop recommendation, yield estimation, fertilizer recommendations, and interactive farmer utility dashboards.",
+    metrics: "Smart Agriculture Platform",
+    tech: ["Python", "Flask", "Machine Learning", "SQLite"],
+    github: "https://github.com/mayurgawatre01/CropSense",
     demo: "#",
-    image: "/arogya.png",
+    image: "/farmos.png",
     features: [
-      "Vector store embedding matches for semantic medical queries.",
-      "LangChain streaming pipeline delivering immediate token answers.",
-      "Strict citation engine highlighting reference medical literature."
+      "Built agriculture platform for crop recommendation and yield estimation.",
+      "Implemented dashboard analytics and reporting workflow.",
+      "Added fertilizer recommendation and farmer utilities.",
+      "Integrated AI-assisted agriculture features and deployment flow."
     ],
-    lessons: "Implementing custom vector distance thresholds (Chroma cosine similarity) was essential to prune non-relevant chunks and reduce hallucination rates to <2%.",
+    lessons: "Tuning machine learning classifiers to run local predictions inside standard Flask workers was essential to minimize hosting costs while ensuring zero-latency recommendations.",
     architecture: {
       steps: [
-        { name: "Chat Interface", desc: "Streams tokenized text queries to backend relays." },
-        { name: "RAG Pipeline", desc: "Queries ChromaDB to locate semantic medical journal matches." },
-        { name: "LLM Orchestrator", desc: "Feeds context papers and guidelines to Llama 3." },
-        { name: "Citation Engine", desc: "Decodes source meta blocks to render clickable references." }
+        { name: "Soil & Climate", desc: "Farmer input logs (pH, soil metrics, rainfall) are captured via frontend forms." },
+        { name: "Local Inference", desc: "Flask backend processes the inputs through a locally embedded ML classification model." },
+        { name: "Analytics & UI", desc: "Compiles yield estimates, fertilizer guidelines, and dashboard metrics." },
+        { name: "SQLite Logging", desc: "Saves farmers' inputs and analytical outputs locally for future tracking." }
       ]
     }
   }

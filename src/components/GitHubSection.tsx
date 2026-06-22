@@ -16,22 +16,22 @@ interface Repo {
 
 const featuredRepos: Repo[] = [
   {
-    name: "Agrisense-ai",
-    desc: "AI plant crop disease diagnosis backend model. PyTorch classification layers deployed via FastAPI gateway.",
+    name: "CropSense",
+    desc: "Smart Agriculture Analytics Platform. Provides crop recommendations, yield estimation, and farmer dashboards built with Python, Flask, and SQLite.",
     stars: 34,
     forks: 8,
     lang: "Python",
     langColor: "bg-blue-500",
-    link: "https://github.com/mayurgawatre01/Agrisense-ai"
+    link: "https://github.com/mayurgawatre01/CropSense"
   },
   {
-    name: "Aarogya",
-    desc: "Personalized medical RAG & LLM agent using LangChain, ChromaDB vector store, and local Flask endpoints.",
+    name: "AarogyaAI",
+    desc: "AI-Powered Healthcare Platform. Fully featured clinician dashboard with doctor-patient flows, OpenRouter symptom analysis, and report generation.",
     stars: 28,
     forks: 6,
     lang: "Python",
     langColor: "bg-blue-500",
-    link: "https://github.com/mayurgawatre01/Aarogya"
+    link: "https://github.com/mayurgawatre01/AarogyaAI"
   }
 ];
 

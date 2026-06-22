@@ -16,49 +16,49 @@ interface Milestone {
 
 const milestones: Milestone[] = [
   {
-    name: "Start",
-    year: "2022",
-    category: "Academics",
+    name: "PES Modern College of Engineering",
+    year: "2023 - 2027",
+    category: "Education",
     icon: Play,
-    desc: "Began computer science studies. Mastered data processing with Python, analytical script writing, and computational mathematics.",
-    metrics: "2000+ lines of structural scripting",
+    desc: "Enrolled in Bachelor of Engineering in Artificial Intelligence and Machine Learning at Pune. Maintained academic excellence with a CGPA of 8.01.",
+    metrics: "CGPA: 8.01 / 10",
     color: "text-blue-400 border-blue-500/20 bg-blue-500/5"
   },
   {
-    name: "Projects",
-    year: "2023",
-    category: "AI & modeling",
+    name: "VitaCure Platform",
+    year: "2024",
+    category: "Projects",
     icon: Code,
-    desc: "Trained and optimized plant disease classification CNN backbones (ResNet-50) using PyTorch. Built exploratory analytics dashboards.",
-    metrics: "98.2% image diagnostics accuracy",
+    desc: "Built a full-stack clinical advisor MVP with doctor-patient workflows, OpenRouter symptom analysis, and auto-generated patient diagnostic PDF reports.",
+    metrics: "Full-Stack AI Portal",
     color: "text-emerald-400 border-emerald-500/20 bg-emerald-500/5"
   },
   {
-    name: "Deployment",
-    year: "2024",
-    category: "Operations",
+    name: "CropSense Suite",
+    year: "2025",
+    category: "Projects",
     icon: CloudLightning,
-    desc: "Containerized application architectures via Docker. Set up REST API gateways using FastAPI and Flask hosted on cloud clusters (AWS).",
-    metrics: "Dockerized sub-100ms API routes",
+    desc: "Built a smart agriculture analytics dashboard for crop recommendation and yield estimation using Flask, Machine Learning classifiers, and SQLite.",
+    metrics: "Local ML Inference",
     color: "text-purple-400 border-purple-500/20 bg-purple-500/5"
   },
   {
-    name: "Open Source",
-    year: "2025",
-    category: "Community",
-    icon: GitPullRequest,
-    desc: "Contributed logic improvements and documentation patches to AI ecosystem libraries, including LangChain helper utility classes.",
-    metrics: "15+ merged pull requests",
-    color: "text-orange-400 border-orange-500/20 bg-orange-500/5"
+    name: "ThynkTech India",
+    year: "2026",
+    category: "Experience",
+    icon: Search,
+    desc: "Data Analyst Intern. Engineered data preprocessing pipelines, exploratory data analysis workflows, and built reporting dashboards.",
+    metrics: "EDA Workflows & Insights",
+    color: "text-sky-400 border-sky-500/20 bg-sky-500/5"
   },
   {
-    name: "Current Focus",
+    name: "Open Source Contributions",
     year: "2026",
-    category: "RAG & Systems",
-    icon: Search,
-    desc: "Engineering high-speed vector retrieval database applications (ChromaDB), streaming open-source LLM tokens, and designing accessible UIs.",
-    metrics: "Sub-200ms document match queries",
-    color: "text-sky-400 border-sky-500/20 bg-sky-500/5"
+    category: "Open Source",
+    icon: GitPullRequest,
+    desc: "Actively building contribution history through GitHub, working on pull requests, and shipping deployment improvements.",
+    metrics: "Git & Deployment Repos",
+    color: "text-orange-400 border-orange-500/20 bg-orange-500/5"
   }
 ];
 

@@ -18,36 +18,33 @@ interface SkillCategory {
 
 const skillsData: SkillCategory[] = [
   {
+    id: "languages",
+    name: "Languages",
+    icon: Laptop,
+    items: [
+      { name: "Python", level: 95 },
+      { name: "JavaScript", level: 85 },
+      { name: "SQL", level: 90 }
+    ]
+  },
+  {
     id: "frontend",
     name: "Frontend",
     icon: Laptop,
     items: [
-      { name: "React / Next.js", level: 90 },
-      { name: "TypeScript", level: 95 },
+      { name: "React.js", level: 85 },
       { name: "Tailwind CSS", level: 90 },
-      { name: "CSS / HTML5", level: 85 }
+      { name: "HTML / CSS", level: 90 }
     ]
   },
   {
     id: "backend",
-    name: "Backend",
+    name: "Backend & API",
     icon: HardDrive,
     items: [
-      { name: "FastAPI / Flask", level: 85 },
-      { name: "Python Scripting", level: 95 },
-      { name: "Node.js", level: 75 },
-      { name: "REST APIs", level: 90 }
-    ]
-  },
-  {
-    id: "ai",
-    name: "Artificial Intelligence",
-    icon: Cpu,
-    items: [
-      { name: "PyTorch / CNNs", level: 80 },
-      { name: "LangChain (RAG)", level: 85 },
-      { name: "Data Engineering", level: 80 },
-      { name: "Model Quantization", level: 75 }
+      { name: "Flask", level: 90 },
+      { name: "REST APIs", level: 90 },
+      { name: "OpenRouter & Gemini API", level: 85 }
     ]
   },
   {
@@ -55,21 +52,31 @@ const skillsData: SkillCategory[] = [
     name: "Database",
     icon: Database,
     items: [
-      { name: "SQL (PostgreSQL / SQLite)", level: 85 },
-      { name: "ChromaDB (Vector Stores)", level: 80 },
-      { name: "Redis Caching", level: 70 },
-      { name: "MongoDB", level: 75 }
+      { name: "SQLite", level: 90 },
+      { name: "MySQL", level: 85 },
+      { name: "SQL", level: 90 }
     ]
   },
   {
-    id: "deployment",
-    name: "Deployment",
+    id: "tools",
+    name: "Tools & Cloud",
     icon: Cloud,
     items: [
-      { name: "Docker Containers", level: 80 },
-      { name: "AWS Cloud (EC2, S3)", level: 75 },
-      { name: "Vercel / CI-CD", level: 90 },
-      { name: "Git Actions", level: 80 }
+      { name: "Git & GitHub", level: 95 },
+      { name: "VS Code", level: 95 },
+      { name: "Power BI", level: 80 },
+      { name: "Render & Vercel", level: 90 }
+    ]
+  },
+  {
+    id: "core",
+    name: "Core CS",
+    icon: Cpu,
+    items: [
+      { name: "OOP (Object Oriented Programming)", level: 85 },
+      { name: "DBMS (Database Management)", level: 85 },
+      { name: "Computer Networks", level: 80 },
+      { name: "Operating Systems", level: 80 }
     ]
   }
 ];
@@ -77,7 +84,7 @@ const skillsData: SkillCategory[] = [
 export default function SkillsInteractive() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [selectedTab, setSelectedTab] = useState("frontend");
+  const [selectedTab, setSelectedTab] = useState("languages");
 
   const currentCategory = skillsData.find((c) => c.id === selectedTab) || skillsData[0];
 

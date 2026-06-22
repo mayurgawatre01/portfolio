@@ -64,30 +64,30 @@ export default function About() {
 
   const stats = [
     {
-      value: "98.2%",
-      label: "CropSense Precision",
-      desc: "Validated accuracy for plant disease classification model.",
+      value: "2+",
+      label: "Deployed MVPs",
+      desc: "VitaCure (Healthcare) and CropSense (Agri-tech) full-stack platforms.",
       icon: ShieldCheck,
       color: "text-emerald-400 border-emerald-500/20 bg-emerald-500/5",
     },
     {
-      value: "10K+",
-      label: "API Requests Serviced",
-      desc: "Production throughput for Aarogya AI's health pipeline.",
+      value: "8.01",
+      label: "Academic CGPA",
+      desc: "Artificial Intelligence and Machine Learning B.E. student.",
       icon: Database,
       color: "text-blue-400 border-blue-500/20 bg-blue-500/5",
     },
     {
-      value: "15+",
-      label: "PRs Merged in OSS",
-      desc: "Active contributions to widely used AI & Web tooling.",
+      value: "Jan-Apr",
+      label: "Industry Experience",
+      desc: "Data Analyst Intern at ThynkTech India building EDA workflows.",
       icon: GitFork,
       color: "text-purple-400 border-purple-500/20 bg-purple-500/5",
     },
     {
-      value: "3x",
-      label: "Hackathon Champion",
-      desc: "Top placements in high-velocity product builds.",
+      value: "Active",
+      label: "Open Source Contributor",
+      desc: "Continuous integration workflows and GitHub code contributions.",
       icon: Flame,
       color: "text-orange-400 border-orange-500/20 bg-orange-500/5",
     },
@@ -120,21 +120,21 @@ export default function About() {
           </h2>
 
           <p className="mt-6 text-zinc-400 text-sm md:text-base leading-relaxed">
-            I am a software engineer focused on the intersection of deep learning and robust web systems. I don't just train models in notebooks—I build, containerize, and deploy them with performance and user experience in mind.
+            I am an AI/ML and Full-Stack builder focused on engineering intelligent systems. I specialize in designing and deploying full-stack web applications integrated with local machine learning models and premium AI APIs.
           </p>
 
           <p className="mt-4 text-zinc-400 text-sm md:text-base leading-relaxed">
-            Currently mastering machine learning systems while actively contributing to open-source developer tooling and participating in national hackathons to build fast-paced MVPs.
+            Currently pursuing my Bachelor's degree in Artificial Intelligence and Machine Learning, while actively contributing to open-source software and shipping production-ready products.
           </p>
 
           <div className="mt-8 pt-8 border-t border-zinc-900/60 grid grid-cols-2 gap-4">
             <div>
               <h4 className="font-mono text-xs text-zinc-500 uppercase">Location</h4>
-              <p className="mt-1 text-sm font-semibold text-zinc-300">Mumbai, IN</p>
+              <p className="mt-1 text-sm font-semibold text-zinc-300">Pune, Maharashtra</p>
             </div>
             <div>
               <h4 className="font-mono text-xs text-zinc-500 uppercase">Focus</h4>
-              <p className="mt-1 text-sm font-semibold text-zinc-300">MLOps & Full-Stack</p>
+              <p className="mt-1 text-sm font-semibold text-zinc-300">AI/ML & Full-Stack</p>
             </div>
           </div>
         </motion.div>

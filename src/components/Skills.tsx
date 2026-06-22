@@ -21,20 +21,20 @@ interface Connection {
 
 const nodes: Node[] = [
   // Layer 1: Foundations (Languages / Tools)
-  { id: "python", name: "Python", layer: 1, x: 100, y: 60, category: "Language", details: "Core language for ML pipelines, PyTorch modeling, and script automation." },
+  { id: "python", name: "Python", layer: 1, x: 100, y: 60, category: "Language", details: "Core language for ML algorithms, Flask scripting, and data pipelines." },
   { id: "js", name: "JavaScript", layer: 1, x: 100, y: 160, category: "Language", details: "Frontend UI logic, interactivity, and Next.js integrations." },
-  { id: "sql", name: "SQL", layer: 1, x: 100, y: 260, category: "Database", details: "Relational modeling, transaction queries, and vector storage integration." },
+  { id: "sql", name: "SQL", layer: 1, x: 100, y: 260, category: "Database", details: "Relational modeling, transaction queries, SQLite, and MySQL." },
   { id: "git", name: "Git", layer: 1, x: 100, y: 360, category: "Tool", details: "Version control, branching workflows, and GitHub collaboration." },
 
   // Layer 2: Core Engineering / Frameworks
-  { id: "ml", name: "Machine Learning", layer: 2, x: 400, y: 80, category: "Core", details: "Supervised/Unsupervised models, regression, clustering, and evaluation." },
-  { id: "pytorch", name: "PyTorch", layer: 2, x: 400, y: 180, category: "ML Framework", details: "Deep Learning neural nets, CNNs, model optimization, and training loops." },
-  { id: "flask", name: "Flask / FastAPI", layer: 2, x: 400, y: 280, category: "Backend", details: "REST API development, asynchronous routing, and model endpoints." },
-  { id: "nextjs", name: "Next.js / Tailwind", layer: 2, x: 400, y: 380, category: "Frontend", details: "Server-side rendering, layout optimization, and premium UI styling." },
+  { id: "ml", name: "Machine Learning", layer: 2, x: 400, y: 80, category: "Core", details: "Crop yield models, decision recommendation trees, and analytics." },
+  { id: "pytorch", name: "Data Science", layer: 2, x: 400, y: 180, category: "Data", details: "Exploratory data analysis, insights extraction, and visualization." },
+  { id: "flask", name: "Flask & API", layer: 2, x: 400, y: 280, category: "Backend", details: "REST API routing, server-side logic, and database integration." },
+  { id: "nextjs", name: "React & CSS", layer: 2, x: 400, y: 380, category: "Frontend", details: "Tailwind CSS styling, stateful React dashboards, and premium interfaces." },
 
   // Layer 3: Deployed Systems (Outputs)
-  { id: "cropsense", name: "CropSense AI", layer: 3, x: 700, y: 150, category: "Product", details: "Integrated plant diagnostics utilizing PyTorch CNNs & Next.js." },
-  { id: "aarogya", name: "Aarogya AI", layer: 3, x: 700, y: 290, category: "Product", details: "RAG medical advisor using vector databases, LLMs & Flask backend." }
+  { id: "cropsense", name: "CropSense", layer: 3, x: 700, y: 150, category: "Product", details: "Smart agriculture platform for crop recommendation and yield estimation." },
+  { id: "aarogya", name: "VitaCure", layer: 3, x: 700, y: 290, category: "Product", details: "Full-stack healthcare app with patient/doctor workflows and AI symptom analysis." }
 ];
 
 const connections: Connection[] = [

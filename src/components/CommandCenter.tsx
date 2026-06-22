@@ -58,8 +58,8 @@ export default function CommandCenter() {
         newHistory.push({ text: "  skills      - Scroll to Skillset matrix", type: "info" });
         newHistory.push({ text: "  stats       - Scroll to Live metrics", type: "info" });
         newHistory.push({ text: "  contact     - Scroll to Contact relays", type: "info" });
-        newHistory.push({ text: "  farmos      - Open FarmOS repository details", type: "info" });
-        newHistory.push({ text: "  arogya      - Open ArogyaAI repository details", type: "info" });
+        newHistory.push({ text: "  cropsense   - Open CropSense repository details", type: "info" });
+        newHistory.push({ text: "  vitacure    - Open VitaCure repository details", type: "info" });
         newHistory.push({ text: "  resume      - Dispatched resume download relay", type: "info" });
         newHistory.push({ text: "  github      - Open GitHub developer profile", type: "info" });
         newHistory.push({ text: "  linkedin    - Open LinkedIn profile link", type: "info" });
@@ -86,14 +86,17 @@ export default function CommandCenter() {
         scrollToSection("contact", "Contact");
         break;
 
+      case "cropsense":
       case "farmos":
-        newHistory.push({ text: "Redirecting to https://github.com/mayurgawatre01/Agrisense-ai", type: "success" });
-        window.open("https://github.com/mayurgawatre01/Agrisense-ai", "_blank");
+        newHistory.push({ text: "Redirecting to https://github.com/mayurgawatre01/CropSense", type: "success" });
+        window.open("https://github.com/mayurgawatre01/CropSense", "_blank");
         break;
 
+      case "vitacure":
       case "arogya":
-        newHistory.push({ text: "Redirecting to https://github.com/mayurgawatre01/Aarogya", type: "success" });
-        window.open("https://github.com/mayurgawatre01/Aarogya", "_blank");
+      case "aarogyaai":
+        newHistory.push({ text: "Redirecting to https://github.com/mayurgawatre01/AarogyaAI", type: "success" });
+        window.open("https://github.com/mayurgawatre01/AarogyaAI", "_blank");
         break;
 
       case "github":
@@ -108,7 +111,7 @@ export default function CommandCenter() {
 
       case "resume":
         newHistory.push({ text: "Opening resume document...", type: "success" });
-        window.open("#", "_blank"); // Replace with actual resume file link if available
+        window.open("/resume.pdf", "_blank");
         break;
 
       case "clear":
