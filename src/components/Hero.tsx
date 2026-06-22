@@ -21,7 +21,7 @@ const GithubIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const words = ["Build.", "Deploy.", "Improve."];
+const words = ["Build.", "Improve.", "Deploy."];
 
 export default function Hero() {
   const mouseX = useMotionValue(0);
