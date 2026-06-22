@@ -85,11 +85,10 @@ body {
   50% { opacity: 0; }
 }
 
-.terminal-cursor {
-  display: inline-block;
-  width: 6px;
-  height: 13px;
-  background-color: currentColor;
-  margin-left: 4px;
-  animation: blink 1s infinite;
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import { useEffect } from "react";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
 import { ArrowRight, FileText, Cpu } from "lucide-react";
 import Image from "next/image";
 import Canvas3D from "./Canvas3D";
@@ -21,12 +21,9 @@ const GithubIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const words = ["Build.", "Improve.", "Deploy."];
-
 export default function Hero() {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const [wordIdx, setWordIdx] = useState(0);
 
   // Smooth out mouse movement for lag effect
   const glowX = useSpring(mouseX, { stiffness: 60, damping: 25 });
@@ -44,13 +41,6 @@ export default function Hero() {
     };
   }, [mouseX, mouseY]);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setWordIdx((prev) => (prev + 1) % words.length);
-    }, 2800);
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <section className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-6 py-8 md:px-12 md:py-12 bg-[#0b1020]">
       {/* 3D background particles (performance optimized) */}
@@ -62,7 +52,7 @@ export default function Hero() {
         style={{
           background: useMotionTemplate`
             radial-gradient(
-              600px circle at ${glowX}px ${glowY}px,
+               600px circle at ${glowX}px ${glowY}px,
               rgba(34, 197, 94, 0.08),
               rgba(59, 130, 246, 0.03) 50%,
               transparent 80%
@@ -105,9 +95,8 @@ export default function Hero() {
         
         {/* Simple Center Portrait with Emerald Ring */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6 }}
+          animate={{ opacity: [0, 1], scale: [0.95, 1] }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
           className="relative h-40 w-40 rounded-full mb-8 group flex items-center justify-center"
         >
           {/* Subtle Emerald Border Glow */}
@@ -146,29 +135,15 @@ export default function Hero() {
           AI/ML Engineer <span className="text-zinc-700">•</span> Full Stack Developer
         </motion.h2>
 
-        {/* Animated word cycler */}
-        <motion.div
+        {/* Description / Tagline */}
+        <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-6 flex items-center gap-2 justify-center h-10 font-mono text-sm md:text-base text-zinc-400"
+          className="mt-6 font-mono text-sm md:text-base text-zinc-400"
         >
-          <span>I design architectures to</span>
-          <div className="relative inline-block w-24 h-full text-emerald-500 text-left align-top">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={wordIdx}
-                initial={{ y: 15, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -15, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="absolute font-bold"
-              >
-                {words[wordIdx]}
-              </motion.span>
-            </AnimatePresence>
-          </div>
-        </motion.div>
+          I build and ship real products.
+        </motion.p>
 
         {/* Actions */}
         <motion.div
@@ -181,7 +156,7 @@ export default function Hero() {
             href="#projects"
             className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-xs transition-all hover:bg-zinc-200 cursor-pointer"
           >
-            View Projects
+            Projects
             <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
           </a>
 
@@ -196,7 +171,9 @@ export default function Hero() {
           </a>
 
           <a
-            href="#contact"
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
           >
             <FileText className="h-3.5 w-3.5" />
