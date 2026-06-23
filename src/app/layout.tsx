@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#030303] text-zinc-100 min-h-screen selection:bg-violet-500/30 selection:text-white`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#040B1C] text-zinc-100 min-h-screen selection:bg-emerald-500/20 selection:text-white`}>
         {children}
       </body>
     </html>

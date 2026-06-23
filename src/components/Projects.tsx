@@ -45,16 +45,16 @@ const projectsData: Project[] = [
     subtitle: "Smart Agriculture Analytics Platform",
     description: "A smart agriculture platform designed for crop recommendation, yield estimation, fertilizer recommendations, and interactive farmer utility dashboards.",
     metrics: "Smart Agriculture Platform",
-    tech: ["Python", "Flask", "Machine Learning", "SQLite"],
+    tech: ["Flask", "Random Forest", "Gemini", "Claude", "SQLite"],
     github: "https://github.com/mayurgawatre01/CropSense",
     demo: "#",
     image: "/farmos.png",
     badges: ["🟢 Live", "⚙ Flask • ML • Gemini", "👥 Farmer Dashboard", "🚀 Deployed"],
     features: [
-      "Built agriculture platform for crop recommendation and yield estimation.",
-      "Implemented dashboard analytics and reporting workflow.",
-      "Added fertilizer recommendation and farmer utilities.",
-      "Integrated AI-assisted agriculture features and deployment flow."
+      "Crop Yield Prediction",
+      "Pest Detection",
+      "Mandi Tracker",
+      "Farmer Dashboard"
     ],
     lessons: "Tuning machine learning classifiers to run local predictions inside standard Flask workers was essential to minimize hosting costs while ensuring zero-latency recommendations.",
     architecture: {
@@ -68,20 +68,20 @@ const projectsData: Project[] = [
   },
   {
     id: "vitacure",
-    title: "AarogyaAI",
+    title: "Aarogya AI",
     subtitle: "AI-Powered Healthcare Platform",
     description: "A full-stack healthcare application with patient and doctor workflows, featuring AI symptom analysis, structured health recommendations, appointment management, and automated patient dashboard PDF generation.",
     metrics: "AI-Powered Healthcare Platform",
-    tech: ["Python", "Flask", "SQLite", "OpenRouter", "REST API"],
+    tech: ["Flask", "LLaMA", "OpenRouter", "SQLite"],
     github: "https://github.com/mayurgawatre01/AarogyaAI",
-    demo: "#",
+    demo: "https://aarogya-o8sa.onrender.com/",
     image: "/arogya.png",
     badges: ["🟢 Live", "🧠 LLaMA 3.1", "📄 PDF Reports", "🏥 Symptom Analysis"],
     features: [
-      "Built a full-stack healthcare application with patient and doctor workflows.",
-      "Integrated AI symptom analysis and structured health recommendations.",
-      "Implemented PDF report generation and dashboard-based patient management.",
-      "Developed appointment management and consultation support features."
+      "AI Symptom Assessment",
+      "Doctor Dashboard",
+      "PDF Reports",
+      "Healthcare Assistant"
     ],
     lessons: "Successfully integrated OpenRouter APIs with custom retry and fallback logic to protect critical clinician diagnostic aids from upstream latency spikes and API rate limits.",
     architecture: {

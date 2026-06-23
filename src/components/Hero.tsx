@@ -43,58 +43,60 @@ export default function Hero() {
   }, [mouseX, mouseY]);
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-6 py-8 md:px-12 md:py-12 bg-[#0b1020]">
+    <section className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-6 py-8 md:px-12 md:py-12 bg-[#040B1C]">
       {/* 3D background particles (performance optimized) */}
       <Canvas3D mode="particles" />
 
       {/* Global Ambient Glow */}
       <motion.div
-        className="pointer-events-none fixed inset-0 z-0 opacity-30 mix-blend-screen"
+        className="pointer-events-none fixed inset-0 z-0 opacity-20 mix-blend-screen"
         style={{
           background: useMotionTemplate`
             radial-gradient(
                600px circle at ${glowX}px ${glowY}px,
-              rgba(34, 197, 94, 0.08),
-              rgba(59, 130, 246, 0.03) 50%,
+              rgba(0, 208, 132, 0.08),
+              rgba(59, 130, 246, 0.02) 50%,
               transparent 80%
             )
           `,
         }}
       />
 
-      {/* Navigation Header */}
-      <header className="relative z-10 w-full flex justify-between items-center max-w-7xl mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-2 group cursor-pointer"
-        >
-          <div className="h-8 w-8 rounded-lg bg-zinc-950 border border-zinc-800/80 flex items-center justify-center group-hover:border-emerald-500/50 transition-colors">
-            <Cpu className="h-4 w-4 text-zinc-400 group-hover:text-emerald-400 transition-colors" />
-          </div>
-          <span className="font-mono text-xs tracking-widest text-zinc-400 group-hover:text-zinc-200 transition-colors">
-            MAYUR.IO
-          </span>
-        </motion.div>
+      {/* Sticky Glass Navigation Header */}
+      <header className="fixed top-0 left-0 right-0 z-40 border-b border-zinc-900/10 bg-[#040B1C]/40 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto w-full h-16 flex justify-between items-center px-6 md:px-12">
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-2 group cursor-pointer"
+          >
+            <div className="h-8 w-8 rounded-lg bg-zinc-950 border border-zinc-800/80 flex items-center justify-center group-hover:border-emerald-500/50 transition-colors">
+              <Cpu className="h-4 w-4 text-zinc-400 group-hover:text-emerald-400 transition-colors" />
+            </div>
+            <span className="font-mono text-xs tracking-widest text-zinc-400 group-hover:text-zinc-200 transition-colors">
+              MAYUR.IO
+            </span>
+          </motion.div>
 
-        <motion.nav
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex items-center gap-6 text-xs font-mono tracking-wider text-zinc-400"
-        >
-          <a href="#about" className="hover:text-emerald-400 transition-colors">ABOUT</a>
-          <a href="#projects" className="hover:text-emerald-400 transition-colors">PROJECTS</a>
-          <a href="#skills" className="hover:text-emerald-400 transition-colors">SKILLS</a>
-          <a href="#contact" className="hover:text-emerald-400 transition-colors">CONTACT</a>
-        </motion.nav>
+          <motion.nav
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex items-center gap-6 text-xs font-mono tracking-wider text-zinc-400"
+          >
+            <a href="#about" className="hover:text-emerald-400 transition-colors">ABOUT</a>
+            <a href="#projects" className="hover:text-emerald-400 transition-colors">PROJECTS</a>
+            <a href="#skills" className="hover:text-emerald-400 transition-colors">SKILLS</a>
+            <a href="#contact" className="hover:text-emerald-400 transition-colors">CONTACT</a>
+          </motion.nav>
+        </div>
       </header>
 
       {/* Hero Content */}
-      <div className="relative z-10 my-auto max-w-4xl mx-auto w-full text-center flex flex-col items-center justify-center py-16">
+      <div className="relative z-10 my-auto max-w-4xl mx-auto w-full text-center flex flex-col items-center justify-center pt-24 pb-16">
         
-        {/* Simple Center Portrait without Glow */}
+        {/* Simple Grayscale Center Portrait */}
         <motion.div
           animate={{ opacity: [0, 1], scale: [0.95, 1] }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -108,7 +110,7 @@ export default function Hero() {
               fill
               priority
               sizes="112px"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="object-cover grayscale hover:grayscale-0 transition-all duration-300"
             />
           </div>
         </motion.div>
@@ -133,27 +135,37 @@ export default function Hero() {
           AI/ML Engineer <span className="text-zinc-700">•</span> Full Stack Developer
         </motion.h2>
 
-        {/* Proof Badges Grid */}
+        {/* Tagline Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="mt-4 text-sm font-mono text-zinc-400"
+        >
+          Building and deploying real AI-powered products.
+        </motion.p>
+
+        {/* Metrics Row with Bullets */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-zinc-400"
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs text-zinc-400"
         >
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-900 bg-zinc-950/40">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <div className="flex items-center gap-2">
+            <span className="text-[#00D084]">●</span>
             <span>2 Projects Deployed</span>
           </div>
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-900 bg-zinc-950/40">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <div className="flex items-center gap-2">
+            <span className="text-[#00D084]">●</span>
             <span>1 Internship</span>
           </div>
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-900 bg-zinc-950/40">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <div className="flex items-center gap-2">
+            <span className="text-[#00D084]">●</span>
             <span>50+ DSA Solved</span>
           </div>
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-900 bg-zinc-950/40">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <div className="flex items-center gap-2">
+            <span className="text-[#00D084]">●</span>
             <span>Building AI Products</span>
           </div>
         </motion.div>
@@ -175,7 +187,7 @@ export default function Hero() {
 
           <Link
             href="/resume"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-850 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
           >
             <FileText className="h-3.5 w-3.5 text-zinc-500" />
             Resume
@@ -185,7 +197,7 @@ export default function Hero() {
             href="https://github.com/mayurgawatre01"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-900 bg-zinc-950/10 hover:bg-zinc-900/20 text-zinc-400 hover:text-zinc-200 transition-all cursor-pointer font-semibold text-xs"
           >
             <GithubIcon className="h-3.5 w-3.5 text-zinc-500" />
             GitHub
@@ -195,7 +207,7 @@ export default function Hero() {
 
       {/* Hero Footer */}
       <footer className="relative z-10 w-full max-w-7xl mx-auto flex justify-between items-center text-zinc-600 font-mono text-[9px] tracking-wider mt-auto pt-8 border-t border-zinc-900/40">
-        <div>BUILT FOR SCALE // 2026</div>
+        <div>SHIPPING PROJECTS FROM PUNE → INDIA</div>
         <div className="flex gap-4">
           <span>SCROLL TO EXPLORE</span>
           <span className="animate-bounce">↓</span>
