@@ -73,9 +73,10 @@ export default function GitHubSection() {
   };
 
   const contributionStats = [
-    { label: "YEARLY COMMITS", value: "842" },
-    { label: "PRs MERGED", value: "48" },
-    { label: "REPOSITORY STARS", value: "62" }
+    { label: "TOTAL REPOS", value: "10+" },
+    { label: "PRs MERGED", value: "15+" },
+    { label: "DEPLOYMENTS", value: "2" },
+    { label: "DSA SOLVED", value: "50+" }
   ];
 
   return (
@@ -101,7 +102,7 @@ export default function GitHubSection() {
         {/* Heatmap & Stats column - spanning 7 cols */}
         <div className="lg:col-span-7 flex flex-col gap-6">
           {/* Stats Bar */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {contributionStats.map((stat, idx) => (
               <div key={idx} className="rounded-2xl border border-zinc-900 bg-zinc-950/20 p-4 text-center">
                 <span className="block text-[8px] font-mono text-zinc-500 tracking-wider">

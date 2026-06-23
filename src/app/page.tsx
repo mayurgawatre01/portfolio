@@ -7,8 +7,9 @@ import Hero from "@/components/Hero";
 import RecruiterHub from "@/components/RecruiterHub";
 import About from "@/components/About";
 import Projects from "@/components/Projects";
-import SkillsInteractive from "@/components/SkillsInteractive";
 import Timeline from "@/components/Timeline";
+import HowIBuild from "@/components/HowIBuild";
+import EngineeringDashboard from "@/components/EngineeringDashboard";
 import GitHubSection from "@/components/GitHubSection";
 import ContactRelay from "@/components/ContactRelay";
 
@@ -62,17 +63,22 @@ export default function Home() {
               <About />
               <Projects />
               <Timeline />
-              <SkillsInteractive />
+              <HowIBuild />
+              <EngineeringDashboard />
               <GitHubSection />
               <ContactRelay />
             </main>
             
             {/* Footer */}
-            <footer className="w-full py-12 text-center text-zinc-600 text-xs font-mono border-t border-zinc-900/50 max-w-7xl mx-auto mt-16 px-6 bg-[#0b1020]">
-              <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-                <div>&copy; 2026 MAYUR GAWATRE. ALL RIGHTS RESERVED.</div>
-                <div className="flex gap-4 text-[10px] text-zinc-500 font-semibold">
-                  <span>BUILT WITH: NEXT.JS 15 • FRAMER MOTION • VERCEL</span>
+            <footer className="w-full py-12 text-zinc-600 text-xs font-mono border-t border-zinc-900/50 max-w-5xl mx-auto mt-16 px-6 bg-[#0b1020]">
+              <div className="flex flex-col md:flex-row justify-between items-center md:items-start gap-6 w-full">
+                <div className="text-center md:text-left space-y-1">
+                  <div className="text-zinc-500 text-[10px] uppercase tracking-wider">Currently building</div>
+                  <div className="text-emerald-400 font-bold text-sm">CropSense v2</div>
+                </div>
+                <div className="text-center md:text-right space-y-1">
+                  <div className="text-zinc-500 text-[10px] uppercase tracking-wider">Open to</div>
+                  <div className="text-white font-bold text-sm">Internships • SWE • AI</div>
                 </div>
               </div>
             </footer>

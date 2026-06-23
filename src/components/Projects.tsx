@@ -32,38 +32,13 @@ interface Project {
   image: string;
   features: string[];
   lessons: string;
+  badges: string[];
   architecture: {
     steps: { name: string; desc: string }[];
   };
 }
 
 const projectsData: Project[] = [
-  {
-    id: "vitacure",
-    title: "VitaCure",
-    subtitle: "AI-Powered Healthcare Platform",
-    description: "A full-stack healthcare application with patient and doctor workflows, featuring AI symptom analysis, structured health recommendations, appointment management, and automated patient dashboard PDF generation.",
-    metrics: "AI-Powered Healthcare Platform",
-    tech: ["Python", "Flask", "SQLite", "OpenRouter", "REST API"],
-    github: "https://github.com/mayurgawatre01/AarogyaAI",
-    demo: "#",
-    image: "/arogya.png",
-    features: [
-      "Built a full-stack healthcare application with patient and doctor workflows.",
-      "Integrated AI symptom analysis and structured health recommendations.",
-      "Implemented PDF report generation and dashboard-based patient management.",
-      "Developed appointment management and consultation support features."
-    ],
-    lessons: "Successfully integrated OpenRouter APIs with custom retry and fallback logic to protect critical clinician diagnostic aids from upstream latency spikes and API rate limits.",
-    architecture: {
-      steps: [
-        { name: "Patient Portal", desc: "Allows symptoms input, scheduling, and view dashboard reports." },
-        { name: "Flask Gateway", desc: "Validates routing, manages authentication, and invokes AI services." },
-        { name: "OpenRouter & AI", desc: "Invokes open LLM endpoints to perform symptom and diagnostic evaluation." },
-        { name: "Storage & PDFs", desc: "Encrypts diagnostic records in SQLite and renders consultation PDF reports." }
-      ]
-    }
-  },
   {
     id: "cropsense",
     title: "CropSense",
@@ -74,6 +49,7 @@ const projectsData: Project[] = [
     github: "https://github.com/mayurgawatre01/CropSense",
     demo: "#",
     image: "/farmos.png",
+    badges: ["🟢 Live", "⚙ Flask • ML • Gemini", "👥 Farmer Dashboard", "🚀 Deployed"],
     features: [
       "Built agriculture platform for crop recommendation and yield estimation.",
       "Implemented dashboard analytics and reporting workflow.",
@@ -87,6 +63,33 @@ const projectsData: Project[] = [
         { name: "Local Inference", desc: "Flask backend processes the inputs through a locally embedded ML classification model." },
         { name: "Analytics & UI", desc: "Compiles yield estimates, fertilizer guidelines, and dashboard metrics." },
         { name: "SQLite Logging", desc: "Saves farmers' inputs and analytical outputs locally for future tracking." }
+      ]
+    }
+  },
+  {
+    id: "vitacure",
+    title: "AarogyaAI",
+    subtitle: "AI-Powered Healthcare Platform",
+    description: "A full-stack healthcare application with patient and doctor workflows, featuring AI symptom analysis, structured health recommendations, appointment management, and automated patient dashboard PDF generation.",
+    metrics: "AI-Powered Healthcare Platform",
+    tech: ["Python", "Flask", "SQLite", "OpenRouter", "REST API"],
+    github: "https://github.com/mayurgawatre01/AarogyaAI",
+    demo: "#",
+    image: "/arogya.png",
+    badges: ["🟢 Live", "🧠 LLaMA 3.1", "📄 PDF Reports", "🏥 Symptom Analysis"],
+    features: [
+      "Built a full-stack healthcare application with patient and doctor workflows.",
+      "Integrated AI symptom analysis and structured health recommendations.",
+      "Implemented PDF report generation and dashboard-based patient management.",
+      "Developed appointment management and consultation support features."
+    ],
+    lessons: "Successfully integrated OpenRouter APIs with custom retry and fallback logic to protect critical clinician diagnostic aids from upstream latency spikes and API rate limits.",
+    architecture: {
+      steps: [
+        { name: "Patient Portal", desc: "Allows symptoms input, scheduling, and view dashboard reports." },
+        { name: "Flask Gateway", desc: "Validates routing, manages authentication, and invokes AI services." },
+        { name: "OpenRouter & AI", desc: "Invokes open LLM endpoints to perform symptom and diagnostic evaluation." },
+        { name: "Storage & PDFs", desc: "Encrypts diagnostic records in SQLite and renders consultation PDF reports." }
       ]
     }
   }
@@ -200,37 +203,16 @@ export default function Projects() {
             transition={{ duration: 0.5, delay: index * 0.15 }}
           >
             <TiltCard>
-              {/* Top row */}
-              <div className="flex justify-between items-start flex-wrap gap-4" style={{ transform: "translateZ(8px)" }}>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-emerald-500/20 bg-emerald-500/5 text-emerald-400 text-xs font-mono">
-                  <CheckCircle2 className="h-3 w-3" />
-                  {project.metrics}
-                </span>
-
-                <div className="flex gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg border border-zinc-900 bg-zinc-950 hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400"
-                    title="GitHub Code"
+              {/* Top row - Evidence Badges */}
+              <div className="flex flex-wrap gap-2 items-center" style={{ transform: "translateZ(8px)" }}>
+                {project.badges.map((badge, bIdx) => (
+                  <span
+                    key={bIdx}
+                    className="inline-flex items-center px-2.5 py-0.5 rounded border border-zinc-900 bg-zinc-950/40 text-[10px] font-mono font-semibold text-zinc-300"
                   >
-                    <GithubIcon className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={project.demo}
-                    className="p-2 rounded-lg border border-zinc-900 bg-zinc-950 hover:bg-zinc-900 hover:text-white transition-colors text-zinc-400"
-                    onClick={(e) => {
-                      if (project.demo === "#") {
-                        e.preventDefault();
-                        setPreviewImage(project.image);
-                      }
-                    }}
-                    title="Live Demo Preview"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                </div>
+                    {badge}
+                  </span>
+                ))}
               </div>
 
               {/* Title */}
@@ -277,15 +259,43 @@ export default function Projects() {
                 ))}
               </div>
 
-              {/* Accordion Toggle (Expand detailed features, lessons, architecture) */}
-              <div className="mt-8 border-t border-zinc-900/60 pt-4" style={{ transform: "translateZ(8px)" }}>
+              {/* Recruiter Action Buttons (Demo | GitHub | Architecture) */}
+              <div className="mt-8 border-t border-zinc-900/60 pt-4 flex flex-wrap gap-2 items-center justify-between no-print" style={{ transform: "translateZ(8px)" }}>
+                <div className="flex gap-2">
+                  <a
+                    href={project.demo === "#" ? undefined : project.demo}
+                    onClick={(e) => {
+                      if (project.demo === "#") {
+                        e.preventDefault();
+                        setPreviewImage(project.image);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>Demo</span>
+                  </a>
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
+                  >
+                    <GithubIcon className="h-3.5 w-3.5" />
+                    <span>GitHub</span>
+                  </a>
+                </div>
+
                 <button
                   onClick={() => toggleDetails(project.id)}
-                  className="flex items-center gap-2 text-xs font-mono text-zinc-500 hover:text-zinc-300 transition-colors focus:outline-none cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-all cursor-pointer text-xs font-semibold ${
+                    activeDetails === project.id
+                      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                      : "border-zinc-800 bg-zinc-950/10 hover:bg-zinc-900/20 text-zinc-400 hover:text-zinc-300"
+                  }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
-                  <span>{activeDetails === project.id ? "COLLAPSE AUDIT LOG" : "EXPAND PROJECT AUDIT LOG"}</span>
-                  <ChevronRight className={`h-3 w-3 transform transition-transform ${activeDetails === project.id ? "rotate-90" : ""}`} />
+                  <span>Architecture</span>
                 </button>
 
                 <AnimatePresence>

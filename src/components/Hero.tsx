@@ -94,15 +94,12 @@ export default function Hero() {
       {/* Hero Content */}
       <div className="relative z-10 my-auto max-w-4xl mx-auto w-full text-center flex flex-col items-center justify-center py-16">
         
-        {/* Simple Center Portrait with Emerald Ring */}
+        {/* Simple Center Portrait without Glow */}
         <motion.div
           animate={{ opacity: [0, 1], scale: [0.95, 1] }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative h-40 w-40 rounded-full mb-8 group flex items-center justify-center"
+          className="relative h-28 w-28 rounded-full mb-6 group flex items-center justify-center"
         >
-          {/* Subtle Emerald Border Glow */}
-          <div className="absolute -inset-1.5 rounded-full border border-emerald-500/20 group-hover:border-emerald-500/40 transition-colors pointer-events-none" />
-
           {/* Portrait Image */}
           <div className="relative h-full w-full rounded-full overflow-hidden border border-zinc-900 shadow-2xl">
             <Image
@@ -110,7 +107,7 @@ export default function Hero() {
               alt="Mayur Gawatre"
               fill
               priority
-              sizes="160px"
+              sizes="112px"
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
@@ -136,15 +133,30 @@ export default function Hero() {
           AI/ML Engineer <span className="text-zinc-700">•</span> Full Stack Developer
         </motion.h2>
 
-        {/* Description / Tagline */}
-        <motion.p
+        {/* Proof Badges Grid */}
+        <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-6 font-mono text-sm md:text-base text-zinc-400"
+          className="mt-8 flex flex-wrap items-center justify-center gap-3 font-mono text-xs text-zinc-400"
         >
-          I build and ship real products.
-        </motion.p>
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-900 bg-zinc-950/40">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>2 Projects Deployed</span>
+          </div>
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-900 bg-zinc-950/40">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>1 Internship</span>
+          </div>
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-900 bg-zinc-950/40">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>50+ DSA Solved</span>
+          </div>
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-900 bg-zinc-950/40">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span>Building AI Products</span>
+          </div>
+        </motion.div>
 
         {/* Actions */}
         <motion.div
@@ -157,9 +169,17 @@ export default function Hero() {
             href="#projects"
             className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-xs transition-all hover:bg-zinc-200 cursor-pointer"
           >
-            Projects
+            View Projects
             <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
           </a>
+
+          <Link
+            href="/resume"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
+          >
+            <FileText className="h-3.5 w-3.5 text-zinc-500" />
+            Resume
+          </Link>
 
           <a
             href="https://github.com/mayurgawatre01"
@@ -167,17 +187,9 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
           >
-            <GithubIcon className="h-3.5 w-3.5" />
+            <GithubIcon className="h-3.5 w-3.5 text-zinc-500" />
             GitHub
           </a>
-
-          <Link
-            href="/resume"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-zinc-800 bg-zinc-950/20 hover:bg-zinc-900/40 hover:border-zinc-700 text-zinc-300 font-semibold text-xs transition-all cursor-pointer"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            Resume
-          </Link>
         </motion.div>
       </div>
 

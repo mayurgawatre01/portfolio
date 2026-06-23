@@ -19,17 +19,17 @@ export default function IntroScroll({ onComplete }: IntroScrollProps) {
     const t1 = setTimeout(() => {
       const height = window.innerHeight;
       container.scrollTo({ top: height, behavior: "smooth" });
-    }, 2000); // 1.5s display + fade buffer
+    }, 1200); // 1.2s display
 
     const t2 = setTimeout(() => {
       const height = window.innerHeight;
       container.scrollTo({ top: height * 2, behavior: "smooth" });
-    }, 4000); // 1.5s display + buffer
+    }, 2400); // 1.2s display
 
     const t3 = setTimeout(() => {
       const height = window.innerHeight;
       container.scrollTo({ top: height * 3, behavior: "smooth" });
-    }, 6600); // 2.0s display + buffer
+    }, 3600); // 1.2s display
 
     const handleScroll = () => {
       const scrollTop = container.scrollTop;
