@@ -60,8 +60,8 @@ export default function Home() {
             <main className="w-full flex flex-col items-center">
               <Hero />
               <RecruiterHub />
-              <About />
               <Projects />
+              <About />
               <Timeline />
               <HowIBuild />
               <EngineeringDashboard />
